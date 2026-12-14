@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selenium Lab | Hidden Elements</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Selenium Lab home">
+      <span class="brand-mark">S</span>
+      <span><strong>Selenium Lab</strong><small>Web automation playground</small></span>
+    </a>
+    <span class="topbar-tag">HIDDEN ELEMENTS</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SELENIUM PRACTICE ENVIRONMENT</p>
+        <h1>Hidden Elements Lab</h1>
+        <p class="hero-copy">Explore elements that are present in the DOM but are not currently visible. Use this page as the target application for your Selenium tests.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">⌘</div>
+    </section>
+
+    <div class="notice">
+      <span class="notice-icon">i</span>
+      <p><strong>Testing tip:</strong> An element can exist in the DOM without being visible or interactable. Compare <code>find_element()</code>, <code>is_displayed()</code>, and explicit waits.</p>
+    </div>
+
+    <section class="panel" id="visibility-lab">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / VISIBILITY STATES</p><h2>Hidden and visible elements</h2></div>
+        <span class="section-count">4 TEST TARGETS</span>
+      </div>
+      <div class="state-grid">
+        <article class="state-card">
+          <div class="state-top"><span class="status-dot visible"></span><span class="state-label">VISIBLE</span></div>
+          <h3>Visible element</h3>
+          <p>This element is visible and takes up space.</p>
+          <div class="demo-box visible-box" id="visibleElement">I am visible</div>
+          <code>#visibleElement</code>
+        </article>
+        <article class="state-card">
+          <div class="state-top"><span class="status-dot hidden"></span><span class="state-label">DISPLAY: NONE</span></div>
+          <h3>Display none</h3>
+          <p>Present in the DOM, but removed from layout.</p>
+          <div class="demo-box display-none" id="displayNoneElement">You should not see me</div>
+          <code>#displayNoneElement</code>
+        </article>
+        <article class="state-card">
+          <div class="state-top"><span class="status-dot warning"></span><span class="state-label">VISIBILITY: HIDDEN</span></div>
+          <h3>Visibility hidden</h3>
+          <p>Invisible, but its layout space is preserved.</p>
+          <div class="demo-box visibility-hidden" id="visibilityHiddenElement">You should not see me</div>
+          <code>#visibilityHiddenElement</code>
+        </article>
+        <article class="state-card">
+          <div class="state-top"><span class="status-dot info"></span><span class="state-label">OPACITY: 0</span></div>
+          <h3>Zero opacity</h3>
+          <p>Transparent, while still occupying layout space.</p>
+          <div class="demo-box opacity-zero" id="opacityZeroElement">You should not see me</div>
+          <code>#opacityZeroElement</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / INTERACTION</p><h2>Hidden button</h2></div>
+        <span class="section-count">CLICK + REVEAL</span>
+      </div>
+      <p class="section-description">Reveal the hidden button, then click it. Before revealing it, Selenium should find it but report it as not displayed.</p>
+      <div class="button-row">
+        <button class="btn btn-primary" id="revealButton">Reveal hidden button</button>
+        <button class="btn btn-success is-hidden" id="hiddenActionButton">Run hidden action</button>
+      </div>
+      <p class="feedback" id="buttonFeedback" aria-live="polite">The action has not been run yet.</p>
+      <code>#hiddenActionButton</code>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / FORM FIELDS</p><h2>Hidden input values</h2></div>
+        <span class="section-count">ATTRIBUTES</span>
+      </div>
+      <p class="section-description">The hidden user ID is a real input in the DOM. Inspect its <code>type</code> and <code>value</code> attributes.</p>
+      <form id="profileForm" class="form-grid">
+        <label>Username<input id="username" name="username" type="text" placeholder="e.g. alex" autocomplete="off" /></label>
+        <label>Password<input id="password" name="password" type="password" placeholder="Enter password" /></label>
+        <input id="hiddenUserId" name="userId" type="hidden" value="USR-1024" />
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Submit form</button><span class="hint">Hidden input: <code>#hiddenUserId</code></span></div>
+      </form>
+      <p class="feedback" id="formFeedback" aria-live="polite">Form has not been submitted.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 / DYNAMIC CONTENT</p><h2>Element appears after a delay</h2></div>
+        <span class="section-count">EXPLICIT WAIT</span>
+      </div>
+      <p class="section-description">Click the button. A message will be inserted into the page after two seconds. Practice waiting for presence and visibility.</p>
+      <button class="btn btn-primary" id="loadMessageButton">Load delayed message</button>
+      <div class="dynamic-slot" id="dynamicSlot">
+        <p class="empty-state">The dynamic message has not been loaded.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">05 / DROPDOWN</p><h2>Hidden dropdown options</h2></div>
+        <span class="section-count">MENU STATE</span>
+      </div>
+      <p class="section-description">The menu is hidden until its trigger is clicked. Verify the menu's visibility and select an option.</p>
+      <div class="dropdown-wrap">
+        <button class="btn btn-secondary" id="dropdownTrigger" aria-expanded="false" aria-controls="dropdownMenu">Choose an option <span aria-hidden="true">⌄</span></button>
+        <div class="dropdown-menu is-hidden" id="dropdownMenu" role="menu">
+          <button type="button" role="menuitem" data-option="Option A">Option A</button>
+          <button type="button" role="menuitem" data-option="Option B">Option B</button>
+          <button type="button" role="menuitem" data-option="Option C">Option C</button>
+        </div>
+      </div>
+      <p class="feedback" id="dropdownFeedback" aria-live="polite">No option selected.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">06 / TEST REFERENCE</p><h2>Suggested Selenium checks</h2></div>
+        <span class="section-count">QUICK GUIDE</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Target</th><th>Expected state initially</th><th>Suggested check</th></tr></thead>
+          <tbody>
+            <tr><td><code>#visibleElement</code></td><td><span class="pill pill-green">Displayed</span></td><td><code>is_displayed()</code></td></tr>
+            <tr><td><code>#displayNoneElement</code></td><td><span class="pill pill-red">Not displayed</span></td><td><code>is_displayed()</code></td></tr>
+            <tr><td><code>#visibilityHiddenElement</code></td><td><span class="pill pill-red">Not displayed</span></td><td><code>is_displayed()</code></td></tr>
+            <tr><td><code>#opacityZeroElement</code></td><td><span class="pill pill-red">Not displayed</span></td><td><code>is_displayed()</code></td></tr>
+            <tr><td><code>#hiddenUserId</code></td><td><span class="pill pill-gray">Hidden input</span></td><td><code>get_attribute("value")</code></td></tr>
+            <tr><td><code>#dynamicMessage</code></td><td><span class="pill pill-gray">Not present</span></td><td>Explicit wait</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer><span>Selenium Lab</span><span>Local practice UI · No backend required</span></footer>
+  </main>
+</body>
+</html>
