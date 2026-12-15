@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic IDs Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #eef3fb; font-family: Arial, sans-serif; color: #172554;
+    }
+    .card {
+      width: min(92vw, 430px); padding: 36px; background: white;
+      border: 1px solid #dbe4f0; border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(30, 64, 120, .12);
+    }
+    h1 { margin: 0 0 10px; text-align: center; font-size: 27px; }
+    .intro { text-align: center; color: #52627a; line-height: 1.5; margin: 0 0 26px; }
+    label { display: block; font-size: 14px; font-weight: bold; margin: 16px 0 7px; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1px solid #bdcadd;
+      border-radius: 8px; font-size: 16px;
+    }
+    input:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+    button {
+      width: 100%; margin-top: 22px; padding: 14px; border: 0;
+      border-radius: 8px; background: #0866df; color: white;
+      font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #0756bd; }
+    #message { min-height: 24px; margin: 18px 0 0; text-align: center; font-weight: bold; }
+    .hint {
+      margin-top: 22px; padding: 13px; border-radius: 8px;
+      background: #eff6ff; color: #1e40af; font-size: 13px; line-height: 1.5;
+    }
+    .success { color: #15803d; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Dynamic IDs Login</h1>
+    <p class="intro">The input IDs change every time this page loads.<br>
+      Find the fields without relying on exact IDs.</p>
+
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text"
+             placeholder="Enter username" autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password"
+             placeholder="Enter password" autocomplete="current-password">
+
+      <button type="submit" name="login">Login</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <div class="hint">
+      <strong>Test credentials</strong><br>
+      Username: <code>tester</code><br>
+      Password: <code>Pass123!</code><br><br>
+      Tip: inspect the inputs. Their IDs are randomized, but other attributes
+      remain stable.
+    </div>
+  </main>
+
+  <script>
+    // Generate new IDs every time the page is loaded or refreshed.
+    const randomSuffix = () => Math.random().toString(36).slice(2, 9);
+    document.querySelector('input[name="username"]').id = `username_${randomSuffix()}`;
+    document.querySelector('input[name="password"]').id = `password_${randomSuffix()}`;
+
+    document.getElementById('login-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const username = this.querySelector('input[name="username"]').value;
+      const password = this.querySelector('input[name="password"]').value;
+      const message = document.getElementById('message');
+
+      if (username === 'tester' && password === 'Pass123!') {
+        message.textContent = 'Login successful!';
+        message.className = 'success';
+      } else {
+        message.textContent = 'Invalid username or password.';
+        message.className = 'error';
+      }
+    });
+  </script>
+</body>
+</html>
